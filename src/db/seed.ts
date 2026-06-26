@@ -206,8 +206,8 @@ async function seed() {
         employeeId: empId,
         projectId: projId,
         jobCostCodeId: ccId,
-        clockIn: clockIn.toISOString(),
-        clockOut: clockOut.toISOString(),
+        clockIn,
+        clockOut,
         totalHours: String(totalHours),
         overtimeHours: String(overtimeHours),
         clockInLat: "45.5152",
@@ -222,7 +222,7 @@ async function seed() {
         ],
         status: "approved",
         approvedBy: adminId,
-        approvedAt: clockOut.toISOString(),
+        approvedAt: clockOut,
         note: "Regular work day",
       } as any);
       timeEntryCount++;
@@ -306,7 +306,7 @@ async function seed() {
     amountPaid: "0",
     balanceDue: "185000",
     status: "sent",
-    sentAt: "2024-06-15T00:00:00Z",
+    sentAt: new Date("2024-06-15T00:00:00Z"),
   } as any);
 
   await db.insert(invoiceLineItems).values({
@@ -416,7 +416,7 @@ async function seed() {
       storageProvider: "local",
       isVerified: true,
       verifiedBy: adminId,
-      verifiedAt: "2024-01-15T00:00:00Z",
+      verifiedAt: new Date("2024-01-15T00:00:00Z"),
       issueDate: "2024-01-01",
       expiryDate: (doc as any).expiry || null,
       uploadedBy: adminId,
