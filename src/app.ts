@@ -12,6 +12,7 @@ import { employeeRouter } from "./modules/employees/employees.routes.js";
 import { estimateRouter } from "./modules/estimates/estimates.routes.js";
 import { invoiceRouter } from "./modules/invoicing/invoicing.routes.js";
 import { payrollRouter } from "./modules/payroll/payroll.routes.js";
+import { reportRouter } from "./modules/job-costing/reports.routes.js";
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use("/api", employeeRouter);          // /api/employees, /api/hr/documents
 app.use("/api", estimateRouter);          // /api/estimates, /api/estimates/:id/line-items
 app.use("/api", invoiceRouter);           // /api/invoices, /api/invoices/:id/line-items
 app.use("/api", payrollRouter);           // /api/payroll/report, /api/payroll/finalize
+app.use("/api", reportRouter);            // /api/reports/job-costing, /api/reports/wip
 
 // Error handler (must be last)
 app.use(errorHandler);
