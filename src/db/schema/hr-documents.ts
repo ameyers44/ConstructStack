@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, text, timestamp, date, boolean, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, uuid, varchar, text, timestamp, date, boolean, jsonb, numeric } from "drizzle-orm/pg-core";
 import { companies } from "./companies.js";
 import { employees } from "./employees.js";
 

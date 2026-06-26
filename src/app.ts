@@ -4,6 +4,14 @@ import helmet from "helmet";
 import { env } from "./config/env.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { requestLogger } from "./middleware/request-logger.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
+import { projectRouter } from "./modules/projects/projects.routes.js";
+import { jobCostRouter } from "./modules/job-costing/job-costing.routes.js";
+import { timeTrackingRouter } from "./modules/time-tracking/time-tracking.routes.js";
+import { employeeRouter } from "./modules/employees/employees.routes.js";
+import { estimateRouter } from "./modules/estimates/estimates.routes.js";
+import { invoiceRouter } from "./modules/invoicing/invoicing.routes.js";
+import { payrollRouter } from "./modules/payroll/payroll.routes.js";
 
 const app = express();
 
@@ -23,9 +31,15 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
-// Routes will be registered here as modules are built
-// import { authRouter } from "./modules/auth/auth.routes.js";
-// app.use("/api/auth", authRouter);
+// API Routes — all mounted under /api
+app.use("/api/auth", authRouter);
+app.use("/api", projectRouter);           // /api/projects, /api/projects/:id
+app.use("/api", jobCostRouter);           // /api/projects/:pid/cost-codes, /api/cost-codes/:id
+app.use("/api/time-entries", timeTrackingRouter);
+app.use("/api", employeeRouter);          // /api/employees, /api/hr/documents
+app.use("/api", estimateRouter);          // /api/estimates, /api/estimates/:id/line-items
+app.use("/api", invoiceRouter);           // /api/invoices, /api/invoices/:id/line-items
+app.use("/api", payrollRouter);           // /api/payroll/report, /api/payroll/finalize
 
 // Error handler (must be last)
 app.use(errorHandler);
